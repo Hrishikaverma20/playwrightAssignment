@@ -11,6 +11,7 @@ import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertTha
 import java.nio.file.Paths;
 
 import com.microsoft.playwright.options.AriaRole;
+import com.microsoft.playwright.options.RecordVideoSize;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Page.GetByRoleOptions;
 
@@ -20,7 +21,8 @@ public class LogInLogOutRun {
 		// TODO Auto-generated method stub
      Playwright playwright=Playwright.create();
      Browser browser=playwright.chromium().launch(new BrowserType.LaunchOptions().setHeadless(false));
-     BrowserContext context=browser.newContext(new NewContextOptions().setRecordVideoDir(Paths.get("videos/")));
+     BrowserContext context=browser.newContext(new NewContextOptions().setRecordVideoDir(Paths.get("videos/"))
+    		 .setRecordVideoSize(new RecordVideoSize(1280, 720)));
      Page page=context.newPage();
      page.navigate("https://ecommerce-playground.lambdatest.io/index.php");
      Locator myAccount=page.getByRole(AriaRole.BUTTON, new GetByRoleOptions().setName(" My account"));
